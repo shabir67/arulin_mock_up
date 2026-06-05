@@ -106,6 +106,11 @@ export default function AdminDashboardScreen({ onNavigate }) {
           >
             ⚙️ Konfigurasi Poin
           </button>
+          <button
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold"
+            style={{ background: '#fff', border: '1.5px solid #e7e5e4', cursor: 'pointer', color: '#78716C' }}>
+            ⬇️ Export CSV
+          </button>
         </div>
 
         {/* KPI row */}
@@ -122,6 +127,51 @@ export default function AdminDashboardScreen({ onNavigate }) {
               <p className="text-sm mt-0.5" style={{ color: '#78716C' }}>{label}</p>
             </div>
           ))}
+        </div>
+
+        {/* PAD Revenue row */}
+        <div className="px-8 pb-2" style={{ background: '#fafaf5' }}>
+          <div className="card p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span style={{ fontSize: 24 }}>🏛️</span>
+              <div>
+                <p className="text-sm font-bold" style={{ color: '#1C1917' }}>Estimasi PAD Pariwisata (YTD)</p>
+                <p className="text-xs" style={{ color: '#78716C' }}>Retribusi digital via QRIS · Kabupaten Bandung</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="font-black tabular" style={{ fontSize: 22, color: '#16A34A' }}>Rp 14,2 M</p>
+              <p className="text-xs font-semibold" style={{ color: '#16A34A' }}>↑ 36,9% vs tahun lalu</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Time-series chart */}
+        <div className="px-8 pb-6" style={{ background: '#fafaf5' }}>
+          <div className="card p-5">
+            <div className="flex items-center justify-between mb-4">
+              <p className="font-bold text-sm" style={{ color: '#1C1917' }}>Tren Kunjungan Harian (Mar – Apr 2026)</p>
+              <div className="flex gap-2">
+                {['7H', '1B', '3B'].map((t) => (
+                  <button key={t} className="px-3 py-1 rounded-lg text-xs font-bold"
+                    style={{ background: t === '1B' ? '#0D9488' : '#f0eee9', color: t === '1B' ? '#fff' : '#78716C', border: 'none', cursor: 'pointer' }}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {/* Sparkline bars */}
+            <div className="flex items-end gap-1" style={{ height: 80 }}>
+              {[45, 62, 48, 70, 85, 91, 78, 95, 110, 88, 102, 115, 120, 98].map((v, i) => (
+                <div key={i} className="flex-1 rounded-t-sm"
+                  style={{ height: `${(v / 120) * 76}px`, background: i === 13 ? '#0D9488' : 'rgba(13,148,136,0.25)', transition: 'all 0.3s' }} />
+              ))}
+            </div>
+            <div className="flex justify-between mt-2">
+              <span className="text-xs" style={{ color: '#a8a29e' }}>1 Mar</span>
+              <span className="text-xs" style={{ color: '#a8a29e' }}>5 Apr</span>
+            </div>
+          </div>
         </div>
 
         {/* Main content */}

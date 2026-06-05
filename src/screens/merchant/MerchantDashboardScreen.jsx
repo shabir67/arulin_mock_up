@@ -149,6 +149,10 @@ export default function MerchantDashboardScreen({ onNavigate }) {
           {/* Quick actions */}
           <p className="font-bold mb-3 text-sm" style={{ color: '#1C1917' }}>Aksi Cepat</p>
           <div className="flex gap-2 flex-wrap">
+            <button onClick={() => onNavigate('merchantScan')} className="px-3 py-2 rounded-xl text-xs font-bold"
+              style={{ background: 'rgba(13,148,136,0.1)', color: '#0D9488', border: '1px solid rgba(13,148,136,0.3)', cursor: 'pointer' }}>
+              📷 Scan Passport
+            </button>
             {['Update Stok', 'Lihat Ulasan', 'Buat Promo', 'Terima Koin'].map((a) => (
               <button key={a} className="px-3 py-2 rounded-xl text-xs font-bold"
                 style={{ background: 'rgba(245,158,11,0.1)', color: '#92400e', border: '1px solid rgba(245,158,11,0.3)', cursor: 'pointer' }}>

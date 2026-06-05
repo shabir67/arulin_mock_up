@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Bell, Compass, MapPin, Ticket, Gift, ChevronRight, Clock, Flame, Star } from 'lucide-react';
+import { Bell, Compass, MapPin, Ticket, Gift, ChevronRight, Clock, Flame, Star, Shield } from 'lucide-react';
 import PhoneFrame from '../../components/PhoneFrame';
 import BottomNav from '../../components/BottomNav';
+import CrowdAlert from '../../components/CrowdAlert';
 import { destinations, challenges } from '../../data/dummyData';
 
 function SmallDestCard({ d, onClick }) {
@@ -41,8 +42,11 @@ export default function HomeScreen({ onNavigate }) {
             <h2 className="text-lg font-bold" style={{ color: '#1C1917' }}>Selamat pagi, Rina 👋</h2>
           </div>
           <div className="relative">
-            <Bell size={22} color="#78716C" />
-            <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full" style={{ background: '#E85D30' }} />
+            <button onClick={() => onNavigate('notifications')}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', position: 'relative' }}>
+              <Bell size={22} color="#78716C" />
+              <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full" style={{ background: '#E85D30' }} />
+            </button>
           </div>
         </div>
 
@@ -91,7 +95,10 @@ export default function HomeScreen({ onNavigate }) {
             </div>
           </div>
 
-          {/* Quick actions */}
+          {/* Crowd alert */}
+          <CrowdAlert destination="Kawah Putih" onNavigate={onNavigate} />
+
+          {/* Quick actions */}}
           <div className="flex justify-around mb-5">
             {[
               { icon: Compass, label: 'Swipe', screen: 'swipeDeck', bg: '#0D9488' },
@@ -130,6 +137,28 @@ export default function HomeScreen({ onNavigate }) {
                 <p className="text-xs mt-0.5" style={{ color: '#78716C' }}>{t.date}</p>
               </div>
             ))}
+          </div>
+
+          {/* Open Trip section */}
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold" style={{ color: '#1C1917' }}>Open Trip Terdekat 🧑‍🤝‍🧑</h3>
+            <button onClick={() => onNavigate('openTrip')}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', color: '#0D9488', fontSize: 13, fontWeight: 600 }}>
+              Lihat semua <ChevronRight size={14} />
+            </button>
+          </div>
+          <div className="card p-3 mb-5 flex items-center gap-3" onClick={() => onNavigate('openTrip')} style={{ cursor: 'pointer' }}>
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#0D9488,#0891b2)' }}>
+              <span style={{ fontSize: 24 }}>🧑‍🤝‍🧑</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-bold" style={{ color: '#1C1917' }}>Kawah Putih + Ranca Upas</p>
+              <p className="text-xs" style={{ color: '#78716C' }}>Asep Hidayat · ⭐ 4.9 · Sabtu 12 Apr</p>
+            </div>
+            <div>
+              <p className="text-xs font-bold" style={{ color: '#0D9488' }}>3 slot</p>
+              <p className="text-xs" style={{ color: '#78716C' }}>tersisa</p>
+            </div>
           </div>
 
           {/* Trending */}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, Share2, Pencil, Car, Footprints, Trash2 } from 'lucide-react';
+import { ChevronLeft, Share2, Pencil, Car, Footprints, Trash2, Shield } from 'lucide-react';
 import PhoneFrame from '../../components/PhoneFrame';
 import BottomNav from '../../components/BottomNav';
 import { itineraryStops, destinations } from '../../data/dummyData';
@@ -138,6 +138,29 @@ export default function ItineraryScreen({ onNavigate }) {
                   </div>
                 </div>
               )}
+
+              {/* Insurance upsell */}
+              {i === 1 && (
+                <div className="flex gap-3 mb-2">
+                  <div style={{ width: 60, flexShrink: 0 }} />
+                  <div className="flex-1 card p-3 flex items-center gap-3"
+                    style={{ border: '1.5px solid #16A34A', background: 'rgba(22,163,74,0.03)' }}>
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{ background: '#16A34A15' }}>
+                      <Shield size={20} color="#16A34A" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-bold" style={{ color: '#1C1917' }}>Lindungi perjalananmu</p>
+                      <p className="text-xs" style={{ color: '#78716C' }}>Mulai Rp 8.500 · AI profil risiko aktif</p>
+                    </div>
+                    <button onClick={() => onNavigate('insurance')}
+                      className="px-3 py-1.5 rounded-xl text-xs font-bold text-white flex-shrink-0"
+                      style={{ background: '#16A34A', border: 'none', cursor: 'pointer' }}>
+                      Pilih
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -148,11 +171,11 @@ export default function ItineraryScreen({ onNavigate }) {
             <span className="text-xs" style={{ color: '#78716C' }}>4 tempat · ~Rp 105.000 · 6 jam perjalanan</span>
           </div>
           <button
-            onClick={() => onNavigate('liveItinerary')}
+            onClick={() => onNavigate('insurance')}
             className="w-full py-3.5 rounded-2xl text-base font-bold text-white"
             style={{ background: '#0D9488', border: 'none', cursor: 'pointer' }}
           >
-            Mulai Trip 🚀
+            Booking & Bayar 💳
           </button>
         </div>
 

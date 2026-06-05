@@ -51,7 +51,7 @@ function FloatingKoin({ show }) {
   );
 }
 
-const DECK = destinations.slice(0, 5);
+const DECK = destinations.slice(0, 5).map((d, i) => i === 0 ? { ...d, crowd: 'high' } : d);
 
 export default function SwipeDeckScreen({ onNavigate }) {
   const [cards, setCards] = useState(DECK);
@@ -216,6 +216,12 @@ export default function SwipeDeckScreen({ onNavigate }) {
                   <span className="px-2.5 py-1 rounded-full text-xs font-semibold" style={{ background: 'rgba(255,255,255,0.2)', color: '#fff', backdropFilter: 'blur(4px)' }}>
                     {card.distance}
                   </span>
+                  {card.crowd === 'high' && (
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
+                      style={{ background: '#E85D30', color: '#fff' }}>
+                      ⚠️ Padat hari ini
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

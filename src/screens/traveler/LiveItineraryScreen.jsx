@@ -155,6 +155,13 @@ export default function LiveItineraryScreen({ onNavigate }) {
                 <Camera size={16} />
                 Tambah Foto
               </button>
+              <button
+                onClick={() => { setShowSheet(false); onNavigate('passport'); }}
+                className="w-full py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2"
+                style={{ background: '#f5f5f4', border: 'none', cursor: 'pointer', color: '#0D9488' }}
+              >
+                🧭 Lihat Smart Passport
+              </button>
             </div>
           </div>
         )}

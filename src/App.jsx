@@ -13,11 +13,22 @@ import TicketScreen from './screens/traveler/TicketScreen';
 import RewardsScreen from './screens/traveler/RewardsScreen';
 import RedemptionScreen from './screens/traveler/RedemptionScreen';
 import ProfileScreen from './screens/traveler/ProfileScreen';
+import PassportScreen from './screens/traveler/PassportScreen';
+import CheckoutScreen from './screens/traveler/CheckoutScreen';
+import InsuranceScreen from './screens/traveler/InsuranceScreen';
+import OpenTripScreen from './screens/traveler/OpenTripScreen';
+import OpenTripDetailScreen from './screens/traveler/OpenTripDetailScreen';
+import NotificationsScreen from './screens/traveler/NotificationsScreen';
+
+// Guide screens
+import GuideDashboardScreen from './screens/guide/GuideDashboardScreen';
+import GuideCreateTripScreen from './screens/guide/GuideCreateTripScreen';
 
 // Merchant screens
 import MerchantRegisterScreen from './screens/merchant/MerchantRegisterScreen';
 import MerchantLocationScreen from './screens/merchant/MerchantLocationScreen';
 import MerchantDashboardScreen from './screens/merchant/MerchantDashboardScreen';
+import MerchantScanScreen from './screens/merchant/MerchantScanScreen';
 
 // Admin screens
 import AdminDashboardScreen from './screens/admin/AdminDashboardScreen';
@@ -31,14 +42,23 @@ const SCREENS = {
   swipeDeck: SwipeDeckScreen,
   home: HomeScreen,
   itinerary: ItineraryScreen,
+  insurance: InsuranceScreen,
+  checkout: CheckoutScreen,
   liveItinerary: LiveItineraryScreen,
+  passport: PassportScreen,
   tickets: TicketScreen,
+  openTrip: OpenTripScreen,
+  openTripDetail: OpenTripDetailScreen,
+  notifications: NotificationsScreen,
   rewards: RewardsScreen,
   redemption: RedemptionScreen,
   profile: ProfileScreen,
+  guideDashboard: GuideDashboardScreen,
+  guideCreateTrip: GuideCreateTripScreen,
+  merchantDashboard: MerchantDashboardScreen,
+  merchantScan: MerchantScanScreen,
   merchantRegister: MerchantRegisterScreen,
   merchantLocation: MerchantLocationScreen,
-  merchantDashboard: MerchantDashboardScreen,
   adminDashboard: AdminDashboardScreen,
   adminPoints: AdminPointsScreen,
 };
@@ -47,35 +67,64 @@ const isDesktopScreen = (id) => id === 'adminDashboard' || id === 'adminPoints';
 
 const navGroups = [
   {
-    label: 'Traveler',
+    label: 'Traveler — Onboarding',
     screens: [
-      { id: 'splash', label: '1. Splash' },
-      { id: 'register', label: '2. Register' },
-      { id: 'profileSetup', label: '3. Profile Setup' },
-      { id: 'swipeTutorial', label: '4. Swipe Tutorial' },
-      { id: 'swipeDeck', label: '5. Swipe Deck ⚡' },
-      { id: 'home', label: '6. Home' },
-      { id: 'itinerary', label: '7. Itinerary' },
-      { id: 'liveItinerary', label: '8. Live Trip' },
-      { id: 'tickets', label: '9. Tickets' },
-      { id: 'rewards', label: '10. Rewards' },
-      { id: 'redemption', label: '11. Redeem' },
-      { id: 'profile', label: '12. Profile' },
+      { id: 'splash', label: 'Splash' },
+      { id: 'register', label: 'Register' },
+      { id: 'profileSetup', label: 'Profile Setup' },
+      { id: 'swipeTutorial', label: 'Swipe Tutorial' },
+    ],
+  },
+  {
+    label: 'Traveler — Core',
+    screens: [
+      { id: 'home', label: 'Home' },
+      { id: 'swipeDeck', label: 'Swipe Deck ⚡' },
+      { id: 'itinerary', label: 'Itinerary' },
+      { id: 'insurance', label: 'Insurance 🛡️' },
+      { id: 'checkout', label: 'Checkout 💳' },
+      { id: 'liveItinerary', label: 'Live Trip' },
+      { id: 'passport', label: 'Passport 🧭' },
+    ],
+  },
+  {
+    label: 'Traveler — Explore',
+    screens: [
+      { id: 'tickets', label: 'Tickets' },
+      { id: 'openTrip', label: 'Open Trip 🧑‍🤝‍🧑' },
+      { id: 'openTripDetail', label: 'Trip Detail' },
+      { id: 'notifications', label: 'Notifikasi 🔔' },
+    ],
+  },
+  {
+    label: 'Traveler — Rewards',
+    screens: [
+      { id: 'rewards', label: 'Rewards' },
+      { id: 'redemption', label: 'Redeem' },
+      { id: 'profile', label: 'Profile' },
+    ],
+  },
+  {
+    label: 'Local Guide',
+    screens: [
+      { id: 'guideDashboard', label: 'Guide Dashboard' },
+      { id: 'guideCreateTrip', label: 'Buat Trip' },
     ],
   },
   {
     label: 'Merchant',
     screens: [
-      { id: 'merchantRegister', label: '13. Merchant Reg.' },
-      { id: 'merchantLocation', label: '14. Location Setup' },
-      { id: 'merchantDashboard', label: '15. Dashboard' },
+      { id: 'merchantDashboard', label: 'Dashboard' },
+      { id: 'merchantScan', label: 'Scan QR 📷' },
+      { id: 'merchantRegister', label: 'Register' },
+      { id: 'merchantLocation', label: 'Location Setup' },
     ],
   },
   {
-    label: 'Admin',
+    label: 'Admin (Desktop)',
     screens: [
-      { id: 'adminDashboard', label: '16. Admin Dashboard 🖥️' },
-      { id: 'adminPoints', label: '17. Point Config 🖥️' },
+      { id: 'adminDashboard', label: 'Admin Dashboard 🖥️' },
+      { id: 'adminPoints', label: 'Point Config 🖥️' },
     ],
   },
 ];
