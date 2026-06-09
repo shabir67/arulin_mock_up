@@ -5,7 +5,7 @@ import PhoneFrame from '../../components/PhoneFrame';
 
 const activeTrips = [
   { id: 1, title: 'Kawah Putih + Ranca Upas', date: 'Sabtu, 12 Apr', slots: 8, filled: 5, status: 'open', earnings: 750000 },
-  { id: 2, title: 'Tea Walk Ciwidey', date: 'Minggu, 13 Apr', slots: 6, filled: 6, status: 'full', earnings: 1050000 },
+  { id: 2, title: 'Ciwidey Tea Plantation', date: 'Minggu, 13 Apr', slots: 6, filled: 6, status: 'full', earnings: 1050000 },
 ];
 
 const stats = [
